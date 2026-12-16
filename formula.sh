@@ -82,6 +82,6 @@ export VERSION URL SHA256
 envsubst '$VERSION $URL $SHA256' < "$TEMPLATE_FILE" > "$OUTPUT_FILE"
 
 echo "✓ Formula built successfully: $OUTPUT_FILE"
-printf "\tVERSION=%s\n" "$VERSION" >> "$GITHUB_OUTPUT"
-printf "\tURL=%s\n" "$URL" >> "$GITHUB_OUTPUT"
-printf "\tSHA256=%s\n" "$SHA256" >> "$GITHUB_OUTPUT"
+printf "VERSION=%s\n" "$VERSION" >> "$GITHUB_OUTPUT"
+printf "URL=%s\n" "$URL" >> "$GITHUB_OUTPUT"
+printf "SHA256=%s\n" "$SHA256" >> "$GITHUB_OUTPUT"
