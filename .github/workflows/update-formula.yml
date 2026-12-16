@@ -25,6 +25,7 @@ jobs:
       - name: Create pull request
         uses: peter-evans/create-pull-request@v5
         with:
+          token: ${{ secrets.HOMEBREW_TAP_TOKEN }}
           commit-message: "Update formula for bookkeeper v${{ steps.build.outputs.VERSION }}"
           title: "Update formula for bookkeeper v${{ steps.build.outputs.VERSION }}"
           body: |
