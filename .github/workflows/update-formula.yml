@@ -1,0 +1,32 @@
+name: Update Formula
+
+on:
+  repository_dispatch:
+    types: [update-formula]
+
+jobs:
+  update-formula:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Prepare release data and build Homebrew formula
+        id: build
+        env:
+          GITHUB_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+        run: |
+          ./formula.sh "${{ github.event.client_payload.version }}"
+
+      - name: Create pull request
+        uses: peter-evans/create-pull-request@v5
+        with:
+          commit-message: "Update formula for bookkeeper v${{ steps.build.outputs.VERSION }}"
+          title: "Update formula for bookkeeper v${{ steps.build.outputs.VERSION }}"
+          body: |
+            ## Updates
+            - Updated formula for version `${{ steps.build.outputs.VERSION }}`
+            - SHA256: `${{ steps.build.outputs.SHA256 }}`
+            - Binary URL: `${{ steps.build.outputs.URL }}`
+          branch: "update-formula-${{ steps.build.outputs.VERSION }}"
+          delete-branch: true
