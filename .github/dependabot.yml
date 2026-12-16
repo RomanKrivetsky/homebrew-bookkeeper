@@ -1,0 +1,16 @@
+version: 2
+updates:
+  # GitHub Actions security updates should be checked frequently
+  - package-ecosystem: "github-actions"
+    directory: /
+    schedule:
+      interval: "weekly"
+    # Automatically merge minor and patch updates
+    allow:
+      - dependency-type: "direct"
+        dependency-name: "*"
+        update-types: ["version-update:semver-patch", "version-update:semver-minor"]
+    # Automatically rebase PRs to keep them up-to-date
+    rebase-strategy: "auto"
+    # Limit open PRs to avoid clutter
+    open-pull-requests-limit: 10
