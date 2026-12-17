@@ -26,8 +26,8 @@ jobs:
         uses: peter-evans/create-pull-request@v5
         with:
           token: ${{ secrets.HOMEBREW_TAP_TOKEN }}
-          commit-message: "Update formula for bookkeeper v${{ steps.build.outputs.VERSION }}"
-          title: "Update formula for bookkeeper v${{ steps.build.outputs.VERSION }}"
+          commit-message: "Update formula for BookKeeper v${{ steps.build.outputs.VERSION }}"
+          title: "Update formula for BookKeeper v${{ steps.build.outputs.VERSION }}"
           body: |
             ## Updates
             - Updated formula for version `${{ steps.build.outputs.VERSION }}`

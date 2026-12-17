@@ -26,7 +26,7 @@ set -o errexit -o nounset -o pipefail
 trap 'echo "ERROR: Script failed on line $LINENO" >&2' ERR
 
 VERSION="${1}"
-TEMPLATE_FILE="Formula/bookkeeper.template.rb"
+TEMPLATE_FILE="bookkeeper.template.rb"
 OUTPUT_FILE="Formula/bookkeeper.rb"
 
 # Validate version argument is provided
