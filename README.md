@@ -4,11 +4,10 @@ Homebrew tap for BookKeeper CLI - personal bookkeeping tool
 
 ## Installation
 
-Since this is a private repository, you need to add the tap using SSH:
+Add the tap and install:
 
 ```bash
-brew tap RomanKrivetsky/bookkeeper git@github.com:RomanKrivetsky/homebrew-bookkeeper.git
-brew trust RomanKrivetsky/bookkeeper
+brew tap RomanKrivetsky/bookkeeper https://github.com/RomanKrivetsky/homebrew-bookkeeper.git
 brew install bookkeeper
 ```
 
